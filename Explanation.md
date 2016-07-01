@@ -48,16 +48,12 @@ X in the program is a 2D matrix, it is then converted into a 3D matrix namely ch
 
 The matrices x_data and y_data are just another copy of chunks_x and chunks_y respectively.The 	matrices x_data and y_data are stored YourMusicLibraryNP_x.npy and YourMusicLibraryNP_y.npy respectively. So, we have to run convert_directory.py only once for each dataset. 
 
-**B.7) Normalization(Data-centering process)**
-
-Mean and variance of the elements in the matrix X and Y is calculated and are used for normalization.The Mean & Variance are saved as       				YourMusicLibraryNP_mean.npy and YourMusicLibraryNP_var.npy respectively.These values are again used 	in the end so we save them instead of re-computing them.The tensor outputted by the neural network will contain values in the range of [-1,1] due to the feature scaling we did initially. So, we use 		the mean & variance to undo the feature scaling and find valid frequencies.
-
 ### **C) The Neural Network**
 
 **C.1) Type of Neural Network**
 
 We want the neural network to generate songs given some songs as training data.
-    	The above problem can also be stated as follows : Given a set of vectors X0, X1, X2.....Xt representing the audio waveforms at time intervals 0,1,2....t respectively, generate a vector Xt+1 for the next time interval t+1. So, given a sequence of inputs, we want to the neural network to predict the next element in the sequence.RNNs(Recurrent Neural Networks) work best for sequence modelling tasks with variable length input and output.
+    	The above problem can also be stated as follows : Given a set of vectors X<sub>0</sub>, X<sub>1</sub>, X<sub>2</sub>.....X<sub>t</sub> representing the audio waveforms at time intervals 0,1,2....t respectively, generate a vector Xt+1 for the next time interval t+1. So, given a sequence of inputs, we want to the neural network to predict the next element in the sequence.RNNs(Recurrent Neural Networks) work best for sequence modelling tasks with variable length input and output.
     	The initial sequence which is given to the network for generating a song, is a small portion(seed_len)of a randomly chosen training example.This is done in seed_generator.py.
     	The program uses the **LSTM(Long Short Term Memory)** flavour of RNN which works best for modelling long term dependencies.The network may have to remember the first tone in the sequence to generate good music.However,if we use plain RNN then, the value which is outputted by a node at one time stamp becomes the input to the same node at the next time stamp but is then lost unless the same value is outputed again.Hence, we use LSTMs.
 
@@ -77,4 +73,3 @@ The mean squared error(L2 Distance)with Y as the target output is used as the co
         #Write number of iterations,epochs,batch size,hours of training etc
 
 The program does not perform any validation as the main intention was to generate good music alone.
-
